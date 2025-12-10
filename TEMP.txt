@@ -1,0 +1,907 @@
+# ===== Practical 1 =====
+#Using R execute the basic commands
+a = 5
+a
+b = 6
+b
+
+#concatenate function
+d = c(1,2,3,4,5,6)
+d
+
+#Scan function
+x = scan()
+4
+5
+7
+8
+9
+10
+
+  
+#read 5 items
+x
+
+#sequence
+m = seq(1,10,2)
+m
+
+#Find max,min,length,product,sum,,sqrt,mean,median,sd,variance,sort,and summary
+#for following series of data: marks = 25,23,21,14,18,19,15,16,12,10
+marks = c(25,23,21,14,18,19,15,16,12,10)
+str(marks) #structure
+max(marks) #maximum
+min(marks) #minimum
+length(marks) 
+prod(marks) #product
+sum(marks) #addittion
+sqrt(marks) #square root
+mean(marks) 
+median(marks)
+sd(marks) #Standard Deviation
+var(marks) #variance
+sort(marks) 
+cumsum(marks)
+summary(marks) 
+sort(marks, decreasing = TRUE)
+
+#Find max,min,length,product,sum,,sqrt,mean,median,sd,variance,sort,and summary
+#for following series of data: weight = 32,42,45,25,56,43,65,34,43,45
+w = c(32,42,45,25,56,43,65,34,43,45)
+z = scan()
+32
+42
+45
+25
+56
+43
+65
+34
+43
+45
+
+z
+
+#read 10 items
+w
+
+str(w) #structure
+max(w) #maximum
+min(w) #minimum
+length(w) 
+prod(w) #product
+sum(w) #addittion
+sqrt(w) #square root
+mean(w) 
+median(w)
+sd(w) #Standard Deviation
+var(w) #variance
+sort(w) 
+cumsum(w)
+summary(w) 
+sort(w, decreasing = TRUE)
+
+#data structure in R
+num_vec = c(2,4,4,5)
+num_vec
+
+char_vec = c("apple","orange","banana")
+char_vec
+
+#to create matrix
+mat = matrix(1:9,nrow = 3,ncol = 3)
+mat
+
+mat1 = matrix(c(12,45,47,48,45,41,43,56,48),nrow = 3, ncol = 3)
+mat1
+
+
+#Lists
+my_list = list(4,"apple",TRUE,4+5i)
+my_list
+
+df = data.frame(number = c(1,2,3,4,5),
+                Fruits = c("apple","mango","banana","chickoo","orange"),
+                name = c("Neha","Sharan","Sneha","Megha","Arun"))
+df
+
+
+#Matrix Practise
+f = c(3,5,7,3,4,2,7,3,9)
+f
+
+g = matrix(data=f,nrow = 3, ncol = 3)
+g
+
+#element wise multiplication
+g*g
+
+#Matrix Multiplication
+g%*%g
+
+#inverse of Matrix
+solve(g)
+
+#Joining 2 matrix together
+cbind(g,g)
+rbind(g,g)
+
+#Diagonal Element
+diag(g)
+
+#Transpose of matrix
+t(g)
+
+#rank of Matrix
+qr(g)$rank
+
+
+
+
+
+
+
+# ===== Practical 2 =====
+#Import of data from excel/csv to find mean, median, mode, standard deviation,variance
+d = read.csv(file.choose())
+d
+
+y = d$x
+y
+
+length(y)
+sum(y)
+mean(y)
+median(y)
+min(y)
+max(y)
+sd(y)
+sort(y)
+sort(y,decreasing = TRUE)
+var(y)
+sqrt(y)
+summary(y)
+q1 = quantile(y,0.25)
+q1
+q3 = quantile(y,0.75)
+q3
+
+
+#Import of data from excel/csv to find mean, median, mode, standard deviation, variance
+s = read.csv(file.choose())
+s
+
+r = s$x
+r
+
+length(r)
+sum(r)
+mean(r)
+median(r)
+min(r)
+max(r)
+sd(r)
+sort(r)
+sort(r,decreasing = TRUE)
+var(r)
+sqrt(r)
+summary(r)
+q1 = quantile(r,0.25)
+q1
+q3 = quantile(r,0.75)
+q3
+
+
+
+
+#Import of data from excel/csv to find mean, median, mode, standard deviation, variance
+b = read.csv(file.choose())
+b
+
+m = b$Marks
+m
+
+h = b$Height
+h
+
+m;h
+length(m);length(h)
+sum(m);sum(h)
+mean(m);mean(h)
+median(m);median(h)
+sd(m);sd(h)
+var(m);var(h)
+min(m);min(h)
+max(m);max(h)
+range(m);range(h)
+sort(m);sort(h)
+sort(m,decreasing = TRUE);sort(h,decreasing = TRUE)
+
+
+#Given the following data about average rainfall in every month in the year of 2017.
+#Calculate Mean, Median, Mode 1st quartile, 56th percentile and 3rd decile for the above data.
+f = read.csv(file.choose())
+f
+
+j = f$Rainfall..in.mm.
+j
+
+mean(j)
+median(j)
+mode = function(x){
+  uniqx = unique(x)
+  uniqx[which.max(tabulate(match(x, uniqx)))]
+}
+mode(j)
+quantile(j, .25)
+quantile(j, .56)
+quantile(j, .3)
+
+#The information about days and number of working hours for a week is given
+#in the following table. Saturday and Sunday are holidays so working hours are not counted. 
+#Calculate Mean, Median, Mode 3rd quartile, 37th percentile and 8th decile for the above data.
+u = read.csv(file.choose())
+u
+
+v = u$working_hours
+v
+
+mean(v)
+mean(v,na.rm = TRUE)
+median(v, na.rm = TRUE)
+mode = function(x){
+  uniqx = unique(x)
+  uniqx[which.max(tabulate(match(x, uniqx)))]
+}
+y = na.omit(v) #to remove na from dataset
+mode(y)
+quantile(v, na.rm = TRUE, .75)
+quantile(v, na.rm = TRUE, .37)
+quantile(v, na.rm = TRUE, .8)
+
+
+
+
+
+
+
+# ===== Practical 3 =====
+#Perform R program for making Diagrams(Bar Diagram,Multiple Bar Diagram,Pie Chart
+#Q1
+x1 = c("Punjab","Haryana","UP","Gujrat","Bihar","Karnataka")
+y1 = c(728,943,1469,2903,2153,2276)
+barplot(y1,names.arg=x1,col="red",border="blue",main="Yield of rice in kg per acre in various states of India",
+        xlab="states",ylab="yields")
+
+
+#Q2
+a = c("red","green","blue","yellow","orange")
+b = c(45,17,50,48,40)
+barplot(b,names.arg=a,col="violet",border="black",main="no of student and their favourite color",
+        xlab="color",ylab="no of students")
+
+
+#Q3
+clg = c("A","B","C","D")
+clgA = c(1200,600,500)
+clgB = c(1000,800,650)
+clgC = c(1400,700,850)
+clgD = c(750,900,300)
+
+d = data.frame(clgA,clgB,clgC,clgD)
+d
+d1 = as.matrix(d)
+d1
+barplot(d1,beside=T,names.arg=clg,col=1:2:3,legend =c("Arts","Science","Commerce"),
+        xlab="no of students",ylab="Colleges")
+
+clg = c("A","B","C","D")
+clgA = c(1200,600,500)
+clgB = c(1000,800,650)
+clgC = c(1400,700,850)
+clgD = c(750,900,300)
+
+d = data.frame(clgA,clgB,clgC,clgD)
+d
+d1 = as.matrix(d)
+d1
+barplot(d1,beside=F,horiz=T,names.arg=clg,col=1:2:3,legend =c("Arts","Science","Commerce"),
+        xlab="no of students",ylab="Colleges")
+
+clg = c("A","B","C","D")
+clgA = c(1200,600,500)
+clgB = c(1000,800,650)
+clgC = c(1400,700,850)
+clgD = c(750,900,300)
+
+d = data.frame(clgA,clgB,clgC,clgD)
+d
+d1 = as.matrix(d)
+d1
+barplot(d1,beside=T,horiz=T,names.arg=clg,col=1:2:3,legend =c("Arts","Science","Commerce"),
+        xlab="no of students",ylab="Colleges")
+
+#Q4
+year = c("France","UK","Mexico","Nigeria","Australia")
+France = c(55,56,65)
+UK = c(50,53,53)
+Mexico = c(65,78,80)
+Nigeria = c(60,82,85)
+Australia = c(57,65,74)
+
+g = data.frame(France,UK,Mexico,Nigeria,Australia)
+g
+g1 = as.matrix(g)
+g1
+barplot(g1,beside=T,names.arg=year,col=c("orange","green","blue"),legend =c("1980","1990","2000"),
+        xlab="Country",ylab="Population in millions")
+
+#Q5
+itm<- c("Food", "Clothing", "Electric", "Movie", "Rent", "Misc")
+exp<- c(87,24,11,13,25,20)
+pie(exp, main="Expenditure", labels=itm, radius= 1, col=rainbow(length(exp)))
+
+#Q6
+src<- c("Govt canals", "Tanks", "Wells and tubewells", "Others")
+area<- c(135,33,168,25)
+pie(area,main="Area in Million Hectors", labels=src, radius= 1, col=rainbow(length(area)))
+
+#Q7
+Activity<- c("Office", "Exercise", "Travelling", "Watching shows", "Sleeping", "Misc")
+Hours<- c(9,1,2,3,7,2)
+pie(Hours,main="Number of hours per activity", labels=Activity, radius= 1, col=rainbow(length(Hours)))
+
+
+
+
+
+
+
+
+# ===== Practical 4 =====
+
+#Perform R program for making Graphs(Histogram,Frequency Polygon,Ogive)
+#Q1
+x<- seq(150,175,5)
+f<-c(6,11,14,9,3,2)
+y<-rep(x,f)
+hist(y)
+t= seq(147.5,177.5,5)
+hist(y, breaks=t)
+
+#Q2
+midx = seq(12.5,112.5,25)
+f = c(5,8,13,11,3)
+cla_limit = seq(0,125,25)
+y = rep(midx,f)
+hist(y)
+hist(y, breaks=cla_limit)
+
+#Q3
+lb<- seq(0,100,25)
+ub<- seq(25,125,25)
+midx<- (lb+ub)/2
+f<- c(5,8,13,11,3)
+x0<- c(0,midx,125)
+f0<- c(0,f,0)
+y<- rep(midx,f)
+bks<- seq(0,125,25)
+hist(y,breaks=bks)
+lines(x0,f0)
+
+#OR
+
+#Q3
+plot(x0,f0, main = "Frequency Polygon", xlab = "X-axis", ylab = "Y-axis",
+     type = "o", lty = 6, xlim = range(min(x0), max(x0)))
+
+#Q4
+f = c(5,8,13,11,3)
+f
+lc = cumsum(f)
+lc
+uc = 1:5
+uc
+for (i in 5:1) {
+  uc[i] = sum(f[5:i])
+}
+uc
+lbx = seq(0,100,25)
+lbx
+ubx = seq(25,125,25)
+ubx
+
+plot(ubx,lc,type = "l",xlim = c(0,100),xlab = "class Interval",
+     ylab = "Cumulative frequency",lwd = 2)
+lines(lbx,uc,type = "l",xlim = c(0,100),xlab = "class Interval",
+     ylab = "Cumulative frequency",lwd = 2)
+
+#Q5
+lb<- seq(0,80,10)
+ub<- seq(10,90,10)
+midx<- (lb+ub)/2
+f<- c(12,14,9,10,20,40,16,8,6)
+x0<- c(0,midx,90)
+f0<- c(0,f,0)
+y<- rep(midx,f)
+bks<- seq(0,90,10)
+hist(y,breaks=bks)
+lines(x0,f0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ===== Practical 5 =====
+#Import the data from Excel / .CSV and perform the Chi-square Test,goodness of fit,Independence of attributes
+#Q1
+#HO: the die is unbaised 
+#H1: the die is biased
+x = c(16,20,25,14,29,28)
+chi.test = chisq.test(x,p=c(1/6,1/6,1/6,1/6,1/6,1/6))
+chi.test
+
+#since pvalue is > 0.05 we accept HO
+
+#Q2
+#HO: there is no significant difference between the observed and the expected value
+#H1: there is no significant difference between the observed and the expected value
+x = c(81,50,27)
+chi.test = chisq.test(x,p=c(1/2,1/3,1/6))
+chi.test
+
+#since pvalue is > 0.05 we accept HO
+#we conclude that the observed proportions are not significantly
+#different from the expected proportions
+
+
+#Q1
+#HO: the condition at home and conditions of child are independent
+#H1: the condition at home and conditions of child are not independent
+#LOS = 5%
+x = c(70,80,35,50,20,45)
+y = matrix(x, nrow = 3, ncol = 2)
+y
+
+chi = chisq.test(y, correct=F)
+chi
+
+#since pvalue is < 0.05 we accept HO
+
+
+#Q2
+#HO: the sampling techniques adopted by the two researchers are independent
+#H1: the sampling techniques adopted by the two researchers are not independent
+#LOS = 5%
+x = c(86,40,60,33,44,25,10,5)
+y = matrix(x, nrow = 2, ncol = 4)
+y
+
+chi = chisq.test(y, correct=F)
+chi
+
+#since pvalue is > 0.05 we accept HO
+
+
+
+
+
+
+
+
+# ===== Practical 6 =====
+#Perform an R program on z-test- one population mean, Two population means.One population proportion,two population proportion.
+#Q1
+# H0:M=10 VS H1:M!=10, LOS=0.05
+n = 400
+m = 10.2
+s = 2.25
+M = 10
+zcal = (m-M)/(s/sqrt(n))
+zcal
+
+pvalue = 2*(1-pnorm(abs(zcal))) #multiply with 2 when we are given not equal to (!=)
+pvalue
+#pvalue > 0.05 we accept HO
+
+
+
+#Q2
+# H0:M=4 VS H1:M!=4, LOS=0.05
+n = 100
+m = 4.03
+s = 0.1
+M = 4
+zcal = (m-M)/(s/sqrt(n))
+zcal
+
+pvalue = 2*(1-pnorm(abs(zcal))) #multiply with 2 when we are given not equal to (!=)
+pvalue
+#pvalue < 0.05 we reject HO
+
+
+#Q3
+# H0:M1=M2 VS H1:M1!=M2, LOS=0.05
+n1 = 1000
+n2 = 2000
+m1 = 67.5
+m2 = 68
+s1 = 2.5
+s2 = 2.5
+zcal = (m1-m2)/sqrt(s1^2/n1+s2^2/n2)
+zcal
+
+pvalue = 2*(1-pnorm(abs(zcal))) #multiply with 2 when we are given not equal to (!=)
+pvalue
+#pvalue < 0.05 we reject HO
+
+
+#Q4
+# H0:M1=M2 VS H1:M1!=M2, LOS=0.05
+n1 = 75
+n2 = 50
+m1 = 28
+m2 = 33
+s1 = 14.1
+s2 = 9.5
+zcal = (m1-m2)/sqrt(s1^2/n1+s2^2/n2)
+zcal
+
+pvalue = 2*(1-pnorm(abs(zcal))) #multiply with 2 when we are given not equal to (!=)
+pvalue
+#pvalue < 0.05 we reject HO
+
+
+#Q5
+# H0:P=0.2 VS H1:P!=0.2, LOS=0.05
+P = 0.2
+Q = 1-P
+Q
+
+n = 400
+p = 50/400
+zcal = (p-P)/sqrt(P*Q/n)
+zcal
+
+pvalue = 2*(1-pnorm(abs(zcal))) #multiply with 2 when we are given not equal to (!=)
+pvalue
+#pvalue < 0.05 we reject HO
+
+
+#Q6
+# H0:P=0.9 VS H1:P!=0.9, LOS=0.05
+P = 0.9
+Q = 1-P
+Q
+
+n = 100
+p = 82/100
+zcal = (p-P)/sqrt(P*Q/n)
+zcal
+
+pvalue = 2*(1-pnorm(abs(zcal))) #multiply with 2 when we are given not equal to (!=)
+pvalue
+#pvalue < 0.05 we reject HO
+
+
+#Q7
+# H0:P1=P2 VS H1:P1!=P2, LOS=0.05
+n1 = 200
+p1 = 44/200
+n2 = 200
+p2 = 30/200
+p = (n1*p1+n2*p2)/(n1+n2)
+q = 1-p
+
+zcal = (p1-p2)/sqrt(p*q*(1/n1+1/n2))
+zcal
+
+pvalue = 2*(1-pnorm(abs(zcal))) #multiply with 2 when we are given not equal to (!=)
+pvalue
+#pvalue > 0.05 we accept HO
+
+
+#Q8
+# H0:P1=P2 VS H1:P1!=P2, LOS=0.0
+n1 = 600
+p1 = 350/600
+n2 = 500
+p2 = 260/500
+p = (n1*p1+n2*p2)/(n1+n2)
+q = 1-p
+
+zcal = (p1-p2)/sqrt(p*q*(1/n1+1/n2))
+zcal
+
+pvalue = 2*(1-pnorm(abs(zcal))) #multiply with 2 when we are given not equal to (!=)
+pvalue
+#pvalue < 0.05 we reject HO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ===== Practical 7 =====
+#Perform an R program on t test- one sample, paired and unpaired
+#Q1
+#H0:M=16 vs H1:M!=16,los=0.05
+x=c(15.7,15.9,16.3,16.2,15.7,15.9)
+t.test(x,mu=16)
+
+
+#Q2
+#H:M=500 vs H1:M>500,los=0.05
+sales=c(550,570,490,615,505,580,570,460,600,580,530,526)
+t.test(sales,mu=500,alternative = "greater")
+
+
+#Q3
+# H0:M1=M2 Vs H1:M1!=M2, los=0.01
+Before=c(110,120,123,132,125)
+After=c(120,118,125,136,121)
+t.test(Before,After,paired=T)
+
+
+#Q4
+#H0:M1=M2 Vs H1:M1<M2,los=0.05
+Before=c(53,28,31,48,50,42)
+After=c(58,29,30,55,56,45)
+t.test(Before,After,paired=T,alternative="less")
+
+
+#Q5
+# H0:M1=M2 vs H1:M1>M2,los=0.05
+High_protien=c(12,15,11,16,14,14,16)
+Low_protien=c(8,10,14,10,13)
+t.test(High_protien,Low_protien,alternative="greater",var.equal=T)
+
+
+#Q6
+# H0:M1=M2 vs H1:M1<M2,los=0.05
+medA = c(42,39,48,60,41)
+medB = c(38,42,56,64,68,69,62)
+t.test(medA,medB,paired=F,alternative="greater")
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ===== Practical 8 =====
+#Perform an R program on Non ParametricTest -Sign test, wilcoxon signed rank test
+#Q1
+#HO:M=50, H1:M>50, LOS=5%
+x = c(46,49,57,64,46,67,54,48,69,61,57,54,50,48,65,61,66,54,50,48,
+      59,62,47,49,47,55,59,63,53,56,67,49,60,64,53,50,48,51,52,54)
+M = 50
+SP = length(x[x>M])
+SN = length(x[x<M])
+n = SN+SP
+PVALUE = pbinom(SN,n,0.5)
+los = 0.05
+if(PVALUE>los)(cat("accept HO"))else(cat("reject HO"))
+
+
+#Q2
+#HO:M=48, H1:M>41, LOS=5%
+x = c(25,29,52,48,57,39,45,36,30,49,28,39,44,63,32,65,42)
+M = 41
+SP = length(x[x>M])
+SN = length(x[x<M])
+n = SN+SP
+PVALUE = pbinom(SN,n,0.5)
+los = 0.05
+if(PVALUE>los)(cat("accept HO"))else(cat("reject HO"))
+
+
+#Q3
+#HO:M=20, H1:M>41, LOS=5%
+x = c(15,17,24,25,20,21,32,28,12,25,24,26)
+wilcox.test(x, alter="greater", mu=20)
+
+#p-value=0.09051>0.05, accept HO
+
+
+#Q4
+#HO:M=120, H1:M>120, LOS=5%
+x = c(110,121,125,122,112,117,129,114,124,127)
+wilcox.test(x, alter="greater", mu=120)
+
+#p-value=0.5>0.05, accept HO
+
+
+#Q5
+#HO:M1=M2, H1:M1>M2, LOS=5%
+x = c(3,5,2,3,3,3,0,4,1,6,4,1)
+y = c(1,2,0,2,2,0,2,3,3,4,1,0)
+d = x-y
+wilcox.test(d, mu=0, alter="greater")
+
+#p-value=0.02573<0.05, reject HO
+
+
+#Q6
+#HO:M1=M2, H1:M1>M2, LOS=5%
+x = c(65,75,75,62,72)
+y = c(72,82,72,66,73)
+d = x-y
+wilcox.test(d, mu=0, alter="greater")
+
+#p-value=0.948>0.05, accept HO
+
+
+
+
+
+
+# ===== Practical 9 =====
+#Perform an R program on One way ANOVAand Two way ANOVA
+#Q1
+#HO:m1=m2=m3
+#H1: at least two differ from each other
+drug = c(rep("A",9), rep("B",9), rep("C",9))
+pain = c(4,5,4,3,2,4,3,4,4,6,8,4,5,4,6,5,8,6,6,7,6,6,7,5,6,5,5)
+migraine = data.frame(pain,drug)
+migraine
+
+results = aov(pain~drug, data = migraine)
+results
+summary(results)
+#pvalue < 0.05 we reject HO
+
+
+#Q2
+#HO:three test outputs are equivalent
+#H1: at least 2 test are different from other
+tput = c(20,22,23,21,20,24,25,23,19,21,20,22,23,21,20,20,25,24,22,23)
+process = c(rep("A",8), rep("B",5), rep("C",7))
+data = data.frame(tput, process)
+data
+
+result = aov(tput~process, data=data)
+result
+summary(result)
+#pvalue > 0.05 accept H0
+
+
+
+#Q3
+sales = c(36,32,21,30,24,25,20,22,20,18,19,15)
+f1 = c(rep(1:3, rep(4,3)))
+f2 = rep(c("A","B","C","D"),3)
+season = factor(f1)
+salesman = factor(f2)
+ans = aov(sales~season+salesman)
+ans
+summary(ans)
+#pvalue > 0.05 for salesman accept HO
+#pvalue < 0.05 for season reject hHO
+
+
+#Q4
+yield = c(110,100,107,104,102,112,99,101,112,107,97,87,99,101,98)
+f1 = c(1,1,1,1,1,2,2,2,2,2,3,3,3,3,3)
+f2 = rep(c(1:5), 3)
+seed = factor(f1)
+fertilzer = factor(f2)
+ans = aov(yield~seed+fertilzer)
+ans
+summary(ans)
+#pvalue < 0.05 for seeds reject HO
+#pvalue < 0.05 for fertilizer reject HO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ===== Practical 10 =====
+#Perform an R program on Friedman Test and Kruskal Wallis test
+#Q1
+#HO:M1=M2, H1:M1<M2, LOS=5%
+x = c(5.6,4.6,6.8,4.9,6.1,5.3,4.5,5.8,5.4)
+y = c(7.8,8.1,5.1,7.3,6.9,7.8,5.9,6.7,6.5,7.1)
+wilcox.test(x, y, paired = FALSE, alternative = "less", exact = NULL,
+            correct = T, conf.level = 0.95)
+
+#p-value=0.002415<0.05, reject HO
+
+
+
+#Q2
+#HO:M1=M2, H1:M1<M2, LOS=5%
+x = c(63,75,78,84,58,58,70,76,74,88,74,94,99,79,93)
+y = c(84,86,75,94,50,95,97,98,72,100,101,98,105,84,90)
+wilcox.test(x, y, paired = FALSE, alternative = "less", exact = NULL,
+            correct = T, conf.level = 0.99)
+
+#p-value=0.008612<0.05, reject HO
+
+
+
+#Q3
+#HO: the mean reaction time differs between drugs
+#H1: the mean reaction time does not differs between drugs
+data = data.frame(person=rep(1:5, each=4), drug=rep(c(1,2,3,4), times=5),
+                  score=c(30,28,16,34,15,18,10,22,24,20,18,30,38,34,20,44,26,28,14,30))
+data
+
+friedman.test(y=data$score, groups=data$drug, blocks=data$person)
+
+#p-value=0.00357<0.05, reject HO
+
+
+
+#Q4
+#HO: no significance difference between means of 4 groups
+#H1: significance difference between means of 4 groups
+A = c(1,5,8,17,16)
+B = c(2,1,6,5,7,4)
+C = c(1,1,3,7,9)
+D = c(2,1,5,2,9,7)
+kruskal.test(list(A,B,C,D))
+
+#p-value=0.5379<0.05, accept HO
+
+
+#Q5
+#HO: no significance difference between average time taken on this machine to complete the job
+#H1: significance difference
+X = c(2.9,3.0,2.5,2.6,3.2)
+Y = c(3.8,2.7,4.0,2.4)
+Z = c(2.8,3.4,3.7,2.2,2.0)
+kruskal.test(list(X,Y,Z))
+
+#p-value=0.68<0.05, accept HO
+
+
+
